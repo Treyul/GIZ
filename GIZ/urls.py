@@ -20,8 +20,8 @@ from users import urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('users.urls')),
-    path("pay/v1",include('payments.urls'))
+    path('/',include('users.urls')),
+    path("pay/",include('payments.urls'))
     
 ]
 

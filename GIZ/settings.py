@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-hw9-rn556c&&#3n32l95t3^uf&fll0m+)5-79-z^(fjp)7@9+m
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["unreluctant-ai-exaggeratedly.ngrok-free.dev","127.0.0.1"]
 
 AUTH_USER_MODEL = 'utils.users'
 # Application definition
