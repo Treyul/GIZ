@@ -3,3 +3,9 @@ djangorestframework
 django-cors-headers
 dotenv
 requests
+asgiref
+Django
+paho-mqtt
+sqlparse
+shortuuid
+pycryptodome

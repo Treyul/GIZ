@@ -16,12 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
-from users import urls
+# from users import urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('/',include('users.urls')),
-    path("pay/",include('payments.urls'))
+    path('users/',include('users.urls')),
+    path("pay/",include('payments.urls')),
+    path("mqtt/",include('MQTT.urls'))
     
 ]
 

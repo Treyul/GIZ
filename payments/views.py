@@ -7,9 +7,13 @@ import base64
 import requests
 import json
 from django.http import JsonResponse
-# from requests.auth import H
+from Crypto.Cipher import AES
+import struct
 from datetime import datetime
-# Create your views here.
+
+
+# should contain 16 caracters
+AES_KEY = b'my16bytekeyhere!'
 
 BUSINESS_CODE = "174379"
 load_dotenv()
@@ -90,4 +94,23 @@ def authenticator():
     stringencoded = f"{BUSINESS_CODE}{timestamp}"
     api_pass = base64.b64encode(b'')
     
-
+    
+def generate_token(meter_no,amount:int, transaction_id):
+    
+    timestamp = int(datetime.now().timestamp())
+    
+    pack_data = struct.pack(">HHII",meter_no,amount,transaction_id,timestamp)
+    
+    Reduced_pack = pack_data.ljust(16,b'\0')
+    
+    # encrypt 
+    cipher = AES.new(AES_KEY, AES.MODE_ECB)
+    encrypted = cipher.encrypt(Reduced_pack)
+    
+    # change encrypted bytes into numeric string
+    token_number = ''.join(str(b % 10) for b in encrypted)
+    
+    # add checksum
+    checksum = sum(int(d) for d in token_number) % 10
+    
+    return token_number + str(checksum)
